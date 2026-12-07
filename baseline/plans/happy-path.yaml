@@ -1,0 +1,63 @@
+# Deterministic scripted plans, strategy: happy path. No LLM involved.
+agent: baseline-happy-path
+plans:
+  - name: browse-and-buy
+    strategy: complete a normal purchase from the home page to confirmation
+    repeat: 1
+    steps:
+      - goto: /
+      - expect_text: {text: "Welcome to Demo Shop"}
+      - goto: /products
+      - expect_text: {text: "All products"}
+      - click: {text: "Ceramic Mug"}
+      - expect_url: {contains: "/product/"}
+      - expect_text: {text: "Ceramic Mug"}
+      - click: {role: button, name: "Add to cart"}
+      - expect_url: {contains: "/cart"}
+      - expect_text: {text: "Ceramic Mug"}
+      - click: {text: "Checkout"}
+      - fill: {label: "Full name", value: "Test User"}
+      - fill: {label: "Email", value: "test.user@example.com"}
+      - fill: {label: "Address", value: "1 Example Street"}
+      - fill: {label: "ZIP code", value: "12345"}
+      - click: {role: button, name: "Place order"}
+      - expect_text: {text: "Thank you for your order"}
+
+  - name: cart-add-and-remove
+    strategy: the cart count in the header must follow what is in the cart
+    repeat: 1
+    steps:
+      - goto: /product/1
+      - click: {role: button, name: "Add to cart"}
+      - goto: /product/2
+      - click: {role: button, name: "Add to cart"}
+      - expect_text: {selector: "#cart-count", text: "2"}
+      - click: {role: button, name: "Remove"}
+      - expect_text: {selector: "#cart-count", text: "1"}
+
+  - name: login-with-demo-account
+    strategy: sign in with the credentials shown on the page
+    repeat: 1
+    steps:
+      - goto: /login
+      - fill: {placeholder: "Email", value: "demo@example.com"}
+      - fill: {label: "Password", value: "demo1234"}
+      - click: {role: button, name: "Sign in"}
+      - expect_text: {text: "My account"}
+
+  - name: tour-every-product
+    strategy: open every product page and check it renders
+    repeat: 1
+    steps:
+      - goto: /product/1
+      - expect_visible: {role: button, name: "Add to cart"}
+      - goto: /product/2
+      - expect_visible: {role: button, name: "Add to cart"}
+      - goto: /product/3
+      - expect_visible: {role: button, name: "Add to cart"}
+      - goto: /product/4
+      - expect_visible: {role: button, name: "Add to cart"}
+      - goto: /product/5
+      - expect_visible: {role: button, name: "Add to cart"}
+      - goto: /product/6
+      - expect_visible: {role: button, name: "Add to cart"}

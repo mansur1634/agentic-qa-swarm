@@ -1,0 +1,11 @@
+name: browse-and-open
+agent: happy-path
+strategy: browse list and open a product
+steps:
+  - goto: /
+  - click: {text: "Browse all products"}
+  - expect_url: {contains: "/products"}
+  - expect_text: {text: "Wireless Mouse"}
+  - click: {role: link, name: "Ceramic Mug"}
+  - expect_url: {contains: "/product/3"}
+  - expect_text: {text: "$12.00"}

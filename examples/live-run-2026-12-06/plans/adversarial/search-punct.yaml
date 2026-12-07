@@ -1,0 +1,16 @@
+name: search-punct
+agent: adversarial
+strategy: punctuation and quotes in search
+steps:
+  - goto: /products
+  - fill: {selector: "input[name=q]", value: "' \" % & <script>alert(1)</script> \\"}
+  - press: {key: Enter}
+  - expect_no_text: {text: "Internal Server Error"}
+  - goto: /products
+  - fill: {selector: "input[name=q]", value: "ünïcödé 日本語"}
+  - press: {key: Enter}
+  - expect_no_text: {text: "Internal Server Error"}
+  - goto: /products
+  - fill: {selector: "input[name=q]", value: "zzzznomatch"}
+  - press: {key: Enter}
+  - expect_no_text: {text: "Internal Server Error"}

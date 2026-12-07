@@ -1,0 +1,13 @@
+name: two-items-cart
+agent: happy-path
+strategy: add two products, check badge and cart
+steps:
+  - goto: /product/1
+  - click: {role: button, name: "Add to cart"}
+  - goto: /product/2
+  - click: {role: button, name: "Add to cart"}
+  - goto: /cart
+  - expect_text: {text: "Canvas Backpack"}
+  - expect_text: {text: "Steel Water Bottle"}
+  - expect_text: {text: "Cart (2)"}
+  - screenshot: {name: cart2}

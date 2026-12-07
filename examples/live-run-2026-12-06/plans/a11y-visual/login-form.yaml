@@ -1,0 +1,9 @@
+name: login-form
+agent: a11y-visual
+strategy: audit login form labelling
+repeat: 1
+steps:
+  - goto: /login
+  - screenshot: {name: login}
+  - goto: /cart
+  - screenshot: {name: cart}

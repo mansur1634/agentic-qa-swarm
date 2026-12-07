@@ -1,0 +1,78 @@
+{
+  "description": "Ten planted bugs in demo-app. Agents must never read this file. 'match' rules are applied to confirmed finding groups by `qaswarm score`: type is one of the listed finding types, 'url' is a regex searched against the observed path+query, 'message' is a regex searched against the raw finding messages.",
+  "bugs": [
+    {
+      "id": "B01",
+      "category": "state",
+      "description": "Cart count in the header is not decremented after removing an item (stale badge, still shows the old count after the cart is emptied).",
+      "how_to_detect": "Add two products, remove one, then compare the header cart count with the number of items in the cart.",
+      "match": {"type": ["step_failure"], "url": "^/cart$", "message": "(?i)expect_text failed.*(cart-count|badge|cart count)"}
+    },
+    {
+      "id": "B02",
+      "category": "functional",
+      "description": "Product search is case-sensitive: searching 'mug' finds nothing while 'Mug' finds the Ceramic Mug.",
+      "how_to_detect": "Search for a product name in lower case and expect it to be listed.",
+      "match": {"type": ["step_failure"], "url": "^/search\\?q=[^'%]*$", "message": "(?i)result|product|mug|lamp|backpack|bottle|mouse|notebook"}
+    },
+    {
+      "id": "B03",
+      "category": "validation",
+      "description": "Checkout accepts a malformed email address (for example 'not-an-email') and places the order.",
+      "how_to_detect": "Submit the checkout form with an invalid email and expect a validation error.",
+      "match": {"type": ["step_failure"], "url": "^/(checkout|order-confirmation)", "message": "(?i)email|valid|error|invalid"}
+    },
+    {
+      "id": "B04",
+      "category": "console_error",
+      "description": "Opening the Wireless Mouse product page throws an uncaught TypeError from the rating script (no review data for that product).",
+      "how_to_detect": "Open every product page with console monitoring.",
+      "match": {"type": ["page_error", "console_error"], "url": "^/product/\\d+", "message": "(?i)undefined|average|reading|TypeError"}
+    },
+    {
+      "id": "B05",
+      "category": "broken_link",
+      "description": "The footer 'Shipping info' link points to /shipping, which returns 404.",
+      "how_to_detect": "Click every footer link and check the response status.",
+      "match": {"type": ["http_error"], "url": ".*", "message": "(?i)HTTP 404.*/shipping"}
+    },
+    {
+      "id": "B06",
+      "category": "server_error",
+      "description": "Searching for a term containing an apostrophe (for example O'Brien) returns HTTP 500.",
+      "how_to_detect": "Submit special characters such as ' in the search box.",
+      "match": [
+        {"type": ["http_error"], "url": "^/search", "message": "(?i)HTTP 500"},
+        {"type": ["step_failure", "layout_overflow", "tap_target"], "url": "^/search\\?q=.*(%27|')", "message": ".*"}
+      ]
+    },
+    {
+      "id": "B07",
+      "category": "layout_mobile",
+      "description": "The product list page overflows horizontally on phone-width viewports because of a fixed-width comparison table.",
+      "how_to_detect": "Load /products on a narrow viewport and compare document width to viewport width.",
+      "match": {"type": ["layout_overflow"], "url": "^/products$", "message": "(?i)overflow"}
+    },
+    {
+      "id": "B08",
+      "category": "a11y_alt",
+      "description": "The main image on each product page has no alt attribute.",
+      "how_to_detect": "Audit images on a product page for missing alt text.",
+      "match": {"type": ["a11y_img_alt"], "url": "^/product/\\d+", "message": "(?i)alt"}
+    },
+    {
+      "id": "B09",
+      "category": "a11y_label",
+      "description": "The email field on the login form has only a placeholder and no accessible label.",
+      "how_to_detect": "Audit form controls on /login for accessible names.",
+      "match": {"type": ["a11y_input_label"], "url": "^/login", "message": "(?i)email"}
+    },
+    {
+      "id": "B10",
+      "category": "a11y_button_name",
+      "description": "The icon-only navigation toggle button (visible on narrow viewports) has no accessible name.",
+      "how_to_detect": "On a phone viewport, audit buttons for accessible names.",
+      "match": {"type": ["a11y_button_name"], "url": ".*", "message": "(?i)nav-toggle"}
+    }
+  ]
+}

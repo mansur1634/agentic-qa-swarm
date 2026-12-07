@@ -1,0 +1,16 @@
+name: home-links
+agent: a11y-visual
+strategy: audit home and click every home link
+repeat: 1
+steps:
+  - goto: /
+  - screenshot: {name: home}
+  - click: {selector: ".nav-toggle", optional: true}
+  - click: {text: "Browse all products"}
+  - goto: /
+  - click: {text: "About us"}
+  - goto: /
+  - click: {text: "Shipping info"}
+  - screenshot: {name: shipping-click}
+  - goto: /
+  - click: {selector: "a[href='/product/1']", optional: true}

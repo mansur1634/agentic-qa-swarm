@@ -1,0 +1,18 @@
+name: all-product-details
+agent: happy-path
+strategy: open every product detail page
+steps:
+  - goto: /product/1
+  - expect_visible: {role: button, name: "Add to cart"}
+  - goto: /product/2
+  - expect_visible: {role: button, name: "Add to cart"}
+  - goto: /product/3
+  - expect_visible: {role: button, name: "Add to cart"}
+  - goto: /product/4
+  - expect_visible: {role: button, name: "Add to cart"}
+  - goto: /product/5
+  - expect_visible: {role: button, name: "Add to cart"}
+  - goto: /product/6
+  - expect_visible: {role: button, name: "Add to cart"}
+  - goto: /about
+  - goto: /shipping

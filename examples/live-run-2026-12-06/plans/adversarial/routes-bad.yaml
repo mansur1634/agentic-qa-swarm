@@ -1,0 +1,12 @@
+name: routes-bad
+agent: adversarial
+strategy: unknown and out-of-range routes
+steps:
+  - goto: {url: /nope, expect_status: 404}
+  - goto: {url: /product/999, expect_status: 404}
+  - goto: {url: /product/abc, expect_status: 404}
+  - goto: {url: /product/0, expect_status: 404}
+  - goto: {url: /product/-1, expect_status: 404}
+  - goto: /products/
+  - goto: /cart/
+  - goto: /login/

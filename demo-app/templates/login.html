@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in - Demo Shop{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<p class="hint">Demo account: demo@example.com / demo1234</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form action="/login" method="post" class="stack">
+  <div><input type="email" name="email" placeholder="Email"></div>
+  <div><label for="pw">Password</label><input id="pw" type="password" name="password"></div>
+  <button type="submit">Sign in</button>
+</form>
+{% endblock %}

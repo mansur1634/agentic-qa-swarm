@@ -1,0 +1,7 @@
+name: not-found
+agent: a11y-visual
+strategy: audit error page
+repeat: 1
+steps:
+  - goto: {url: /no-such-page-xyz, expect_status: 404}
+  - screenshot: {name: notfound}

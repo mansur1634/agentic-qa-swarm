@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Products - Demo Shop{% endblock %}
+{% block content %}
+<h1>All products</h1>
+<form action="/search" method="get" role="search" class="search">
+  <input type="search" name="q" aria-label="Search products" placeholder="Search products">
+  <button type="submit">Search</button>
+</form>
+<div class="grid">{% for p in products %}{% include "card.html" %}{% endfor %}</div>
+<h2>Compare prices</h2>
+<table class="compare">
+  <thead><tr><th>Product</th><th>Description</th><th>Price</th></tr></thead>
+  <tbody>{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.desc }}</td><td>${{ '%.2f'|format(p.price) }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

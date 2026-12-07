@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search - Demo Shop{% endblock %}
+{% block content %}
+<h1>Search results</h1>
+<form action="/search" method="get" role="search" class="search">
+  <input type="search" name="q" aria-label="Search products" value="{{ q }}">
+  <button type="submit">Search</button>
+</form>
+{% if products %}
+<p>{{ products|length }} result{{ '' if products|length == 1 else 's' }} for "{{ q }}"</p>
+<div class="grid">{% for p in products %}{% include "card.html" %}{% endfor %}</div>
+{% else %}
+<p>No products found for "{{ q }}".</p>
+{% endif %}
+{% endblock %}

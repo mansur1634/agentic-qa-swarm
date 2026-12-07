@@ -1,0 +1,11 @@
+name: products-pages
+agent: a11y-visual
+strategy: audit product list and detail pages
+repeat: 1
+steps:
+  - goto: /products
+  - screenshot: {name: products}
+  - goto: /product/1
+  - screenshot: {name: product1}
+  - goto: /product/6
+  - goto: /product/4

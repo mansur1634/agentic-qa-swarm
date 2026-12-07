@@ -1,0 +1,10 @@
+name: add-to-cart
+agent: happy-path
+strategy: add item and verify cart
+steps:
+  - goto: /product/3
+  - click: {role: button, name: "Add to cart"}
+  - goto: /cart
+  - expect_text: {text: "Ceramic Mug"}
+  - expect_text: {text: "Cart (1)"}
+  - screenshot: {name: cart}

@@ -1,0 +1,18 @@
+name: qty-extreme
+agent: adversarial
+strategy: extreme and invalid quantities
+steps:
+  - goto: /product/1
+  - fill: {selector: "#qty", value: "-5"}
+  - click: {role: button, name: "Add to cart"}
+  - expect_no_text: {text: "Internal Server Error"}
+  - goto: /product/1
+  - fill: {selector: "#qty", value: "0"}
+  - click: {role: button, name: "Add to cart"}
+  - expect_no_text: {text: "Internal Server Error"}
+  - goto: /product/1
+  - fill: {selector: "#qty", value: "999999999"}
+  - click: {role: button, name: "Add to cart"}
+  - expect_no_text: {text: "Internal Server Error"}
+  - goto: /cart
+  - screenshot: {name: cart-extreme}

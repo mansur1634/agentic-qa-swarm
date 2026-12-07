@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome to Demo Shop</h1>
+<p>Everyday carry and desk essentials, shipped fast.</p>
+<h2>Featured</h2>
+<div class="grid">{% for p in featured %}{% include "card.html" %}{% endfor %}</div>
+<p><a class="button" href="/products">Browse all products</a></p>
+{% endblock %}

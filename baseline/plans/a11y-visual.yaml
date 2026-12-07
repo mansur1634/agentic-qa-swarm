@@ -1,0 +1,44 @@
+# Deterministic scripted plans, strategy: accessibility and layout sweep. No LLM involved.
+# The runner audits every page it reaches (alt text, labels, button names, overflow, tap targets).
+agent: baseline-a11y-visual
+plans:
+  - name: page-sweep
+    strategy: visit every top-level page with a screenshot each
+    repeat: 1
+    steps:
+      - goto: /
+      - screenshot: {name: home}
+      - goto: /products
+      - screenshot: {name: products}
+      - goto: /cart
+      - goto: /checkout
+      - screenshot: {name: checkout}
+      - goto: /login
+      - screenshot: {name: login}
+      - goto: /about
+      - goto: /product/1
+      - screenshot: {name: product1}
+
+  - name: footer-and-nav
+    strategy: follow navigation and footer links like a user would, on any viewport
+    repeat: 1
+    steps:
+      - goto: /
+      - click: {text: "About us"}
+      - expect_url: {contains: "/about"}
+      - goto: /
+      - click: {text: "Shipping info"}
+      - goto: /
+      - click: {selector: "[aria-controls=nav]", optional: true}
+      - click: {text: "Products"}
+      - expect_url: {contains: "/products"}
+
+  - name: mobile-menu
+    strategy: open the collapsed navigation where it exists
+    repeat: 1
+    steps:
+      - goto: /products
+      - click: {selector: "[aria-controls=nav]", optional: true}
+      - screenshot: {name: menu-open}
+      - goto: /product/4
+      - goto: /product/5

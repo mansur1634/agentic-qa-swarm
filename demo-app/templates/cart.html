@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cart - Demo Shop{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<table class="lines">
+  <thead><tr><th>Item</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+  {% for l in lines %}
+  <tr>
+    <td>{{ l.p.name }}</td><td>{{ l.qty }}</td><td>${{ '%.2f'|format(l.total) }}</td>
+    <td><form action="/cart/remove/{{ l.p.id }}" method="post"><button type="submit">Remove</button></form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="total">Total: ${{ '%.2f'|format(total) }}</p>
+<p><a class="button" href="/checkout">Checkout</a></p>
+{% else %}
+<p>Your cart is empty.</p>
+<p><a href="/products">Continue shopping</a></p>
+{% endif %}
+{% endblock %}

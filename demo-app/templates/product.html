@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} - Demo Shop{% endblock %}
+{% block content %}
+<div class="detail">
+  <img class="hero" src="/img/{{ p.id }}.svg" width="320" height="240">
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p class="price">${{ '%.2f'|format(p.price) }}</p>
+    <p>{{ p.desc }}</p>
+    <p>Rating: <span id="rating">not rated</span></p>
+    <form action="/cart/add" method="post">
+      <input type="hidden" name="product_id" value="{{ p.id }}">
+      <label for="qty">Quantity</label>
+      <input id="qty" type="number" name="qty" value="1" min="1" max="20">
+      <button type="submit">Add to cart</button>
+    </form>
+  </div>
+</div>
+<script>
+  var REVIEWS = {1: {average: 4.6, count: 128}, 2: {average: 4.4, count: 87}, 3: {average: 4.8, count: 203},
+                 5: {average: 4.2, count: 54}, 6: {average: 4.7, count: 311}};
+  var data = REVIEWS[{{ p.id }}];
+  document.getElementById('rating').textContent = data.average.toFixed(1) + ' (' + data.count + ' reviews)';
+</script>
+{% endblock %}

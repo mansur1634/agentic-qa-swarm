@@ -1,0 +1,9 @@
+name: checkout-form
+agent: a11y-visual
+strategy: audit checkout form labelling
+repeat: 1
+steps:
+  - goto: /checkout
+  - screenshot: {name: checkout}
+  - goto: /about
+  - screenshot: {name: about}

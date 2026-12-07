@@ -1,0 +1,5 @@
+<article class="card">
+  <a href="/product/{{ p.id }}"><img src="/img/{{ p.id }}.svg" alt="{{ p.name }}" width="320" height="240"></a>
+  <h3><a href="/product/{{ p.id }}">{{ p.name }}</a></h3>
+  <p class="price">${{ '%.2f'|format(p.price) }}</p>
+</article>

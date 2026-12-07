@@ -1,0 +1,12 @@
+runs/
+reports/
+*.png
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.egg-info/
+.venv/
+# generated regression tests are per-target; only the committed example is kept
+generated_tests/*
+!generated_tests/example/

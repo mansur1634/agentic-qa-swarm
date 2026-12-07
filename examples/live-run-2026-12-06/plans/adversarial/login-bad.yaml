@@ -1,0 +1,18 @@
+name: login-bad
+agent: adversarial
+strategy: invalid logins must be rejected
+steps:
+  - goto: /login
+  - click: {role: button, name: "Sign in"}
+  - expect_no_text: {text: "Internal Server Error"}
+  - expect_no_text: {text: "Welcome back"}
+  - fill: {placeholder: "Email", value: "not-an-email"}
+  - fill: {selector: "#pw", value: "x"}
+  - click: {role: button, name: "Sign in"}
+  - expect_url: {contains: "/login"}
+  - expect_no_text: {text: "Internal Server Error"}
+  - fill: {placeholder: "Email", value: "demo@example.com"}
+  - fill: {selector: "#pw", value: "wrongpass"}
+  - click: {role: button, name: "Sign in"}
+  - expect_url: {contains: "/login"}
+  - screenshot: {name: wrongpw}

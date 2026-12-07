@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Demo Shop{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<p>Order total: ${{ '%.2f'|format(total) }}</p>
+<form action="/checkout" method="post" novalidate class="stack">
+  {% for key, label, type in [('name','Full name','text'),('email','Email','email'),('address','Address','text'),('zip','ZIP code','text')] %}
+  <div>
+    <label for="f-{{ key }}">{{ label }}</label>
+    <input id="f-{{ key }}" type="{{ type }}" name="{{ key }}" value="{{ form.get(key, '') }}">
+    {% if errors.get(key) %}<p class="error" role="alert">{{ errors[key] }}</p>{% endif %}
+  </div>
+  {% endfor %}
+  <div class="check"><input id="f-gift" type="checkbox" name="gift" value="1"><label for="f-gift">Gift wrap</label></div>
+  <button type="submit">Place order</button>
+</form>
+{% endblock %}

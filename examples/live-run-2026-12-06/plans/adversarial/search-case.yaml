@@ -1,0 +1,18 @@
+name: search-case
+agent: adversarial
+strategy: case-insensitive search consistency and long input
+steps:
+  - goto: /products
+  - fill: {selector: "input[name=q]", value: "MUG"}
+  - press: {key: Enter}
+  - expect_text: {text: "Ceramic Mug"}
+  - goto: /products
+  - fill: {selector: "input[name=q]", value: "mug"}
+  - press: {key: Enter}
+  - expect_text: {text: "Ceramic Mug"}
+  - goto: /products
+  - fill: {selector: "input[name=q]", value: "   "}
+  - press: {key: Enter}
+  - expect_no_text: {text: "Internal Server Error"}
+  - goto: /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  - expect_no_text: {text: "Internal Server Error"}

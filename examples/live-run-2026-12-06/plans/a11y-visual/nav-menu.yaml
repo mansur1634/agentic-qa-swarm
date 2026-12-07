@@ -1,0 +1,14 @@
+name: nav-menu
+agent: a11y-visual
+strategy: open collapsed nav and click each link
+repeat: 1
+steps:
+  - goto: /
+  - click: {selector: ".nav-toggle", optional: true}
+  - click: {text: "Products", optional: true}
+  - goto: /
+  - click: {selector: ".nav-toggle", optional: true}
+  - click: {text: "Cart", optional: true}
+  - goto: /
+  - click: {selector: ".nav-toggle", optional: true}
+  - click: {text: "Login", optional: true}

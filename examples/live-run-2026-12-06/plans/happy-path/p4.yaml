@@ -1,0 +1,10 @@
+name: login-demo
+agent: happy-path
+strategy: log in with published demo creds
+steps:
+  - goto: /login
+  - fill: {placeholder: "Email", value: "demo@example.com"}
+  - fill: {selector: "#pw", value: "demo1234"}
+  - click: {role: button, name: "Sign in"}
+  - expect_no_text: {text: "Log in"}
+  - screenshot: {name: after-login}

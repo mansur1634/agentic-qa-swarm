@@ -1,0 +1,73 @@
+# Deterministic scripted plans, strategy: adversarial inputs. No LLM involved.
+agent: baseline-adversarial
+plans:
+  - name: checkout-validation
+    strategy: submit the checkout form empty, then with malformed values
+    repeat: 1
+    steps:
+      - goto: /product/1
+      - click: {role: button, name: "Add to cart"}
+      - goto: /checkout
+      - click: {role: button, name: "Place order"}
+      - expect_text: {text: "required"}
+      - fill: {label: "Full name", value: "Test User"}
+      - fill: {label: "Email", value: "not-an-email"}
+      - fill: {label: "Address", value: "1 Example Street"}
+      - fill: {label: "ZIP code", value: "12"}
+      - click: {role: button, name: "Place order"}
+      - expect_text: {text: "5 digits"}
+      - fill: {label: "ZIP code", value: "12345"}
+      - click: {role: button, name: "Place order"}
+      - expect_text: {text: "valid email"}
+
+  - name: search-edge-cases
+    strategy: lower case, upper case, empty and punctuation searches
+    repeat: 1
+    steps:
+      - goto: /products
+      - fill: {label: "Search products", value: "mug"}
+      - press: {key: Enter}
+      - expect_text: {text: "Ceramic Mug"}
+      - goto: "/search?q=LAMP"
+      - expect_text: {text: "Desk Lamp"}
+      - goto: "/search?q=zzzz"
+      - expect_text: {text: "No products found"}
+      - goto: "/search?q=O'Brien"
+      - expect_text: {text: "No products found"}
+      - goto: "/search?q=%25%20%26%20%3Cb%3E"
+      - expect_text: {text: "No products found"}
+
+  - name: bad-routes-and-ids
+    strategy: unknown URLs and out-of-range ids must answer 404 cleanly
+    repeat: 1
+    steps:
+      - goto: {url: /product/9999, expect_status: 404}
+      - expect_text: {text: "Page not found"}
+      - goto: {url: /no-such-page, expect_status: 404}
+      - expect_text: {text: "Page not found"}
+      - goto: {url: /product/abc, expect_status: 404}
+
+  - name: login-failures
+    strategy: wrong and empty credentials
+    repeat: 1
+    steps:
+      - goto: /login
+      - fill: {placeholder: "Email", value: "demo@example.com"}
+      - fill: {label: "Password", value: "wrong-password"}
+      - click: {role: button, name: "Sign in"}
+      - expect_text: {text: "Invalid email or password"}
+      - click: {role: button, name: "Sign in"}
+      - expect_text: {text: "Invalid email or password"}
+
+  - name: quantity-extremes
+    strategy: zero, negative and huge quantities in the cart form
+    repeat: 1
+    steps:
+      - goto: /product/2
+      - fill: {label: "Quantity", value: "0"}
+      - click: {role: button, name: "Add to cart"}
+      - expect_no_text: {text: "Internal Server Error"}
+      - goto: /product/3
+      - fill: {label: "Quantity", value: "99999"}
+      - click: {role: button, name: "Add to cart"}
+      - expect_no_text: {text: "Internal Server Error"}

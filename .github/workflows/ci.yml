@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Unit and integration tests
+        run: python -m pytest -q
+      - name: Start demo app
+        run: |
+          python demo-app/app.py --port 5077 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:5077/ >/dev/null && break; sleep 1; done
+      - name: Baseline swarm (full device matrix, repeat 3)
+        run: |
+          for a in happy-path adversarial a11y-visual; do
+            python -m qaswarm run --plans baseline/plans/$a.yaml --url http://127.0.0.1:5077 \
+              --devices all --repeat 3 --out runs/$a/runs.json
+          done
+      - name: Consensus
+        run: python -m qaswarm consensus runs/*/runs.json --out reports/consensus.json --rerun 2
+      - name: Score against the benchmark answer key
+        run: python -m qaswarm score --consensus reports/consensus.json --key benchmark/answer_key.json --json-out reports/score.json
+      - name: Report and regression tests
+        run: |
+          python -m qaswarm report --consensus reports/consensus.json --key benchmark/answer_key.json --out-dir reports
+          python -m qaswarm testgen --consensus reports/consensus.json --out generated_tests/ci
+      - name: Generated tests stay green while bugs are open (xfail strict)
+        run: python -m pytest -q generated_tests/ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-swarm-report
+          path: |
+            reports/
+            generated_tests/ci/

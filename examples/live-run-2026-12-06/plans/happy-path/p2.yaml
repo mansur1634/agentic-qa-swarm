@@ -1,0 +1,8 @@
+name: search-product
+agent: happy-path
+strategy: search finds a product
+steps:
+  - goto: /products
+  - fill: {placeholder: "Search products", value: "mug"}
+  - press: {key: Enter}
+  - expect_text: {text: "Ceramic Mug"}
